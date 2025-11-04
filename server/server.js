@@ -12,8 +12,13 @@ const app=express();
 //connect database
 await connectDB();
 
-//middleware
-app.use(cors());
+const corsOptions = {
+  origin: process.env.CORS_ORIGIN,
+};
+
+app.use(cors(corsOptions));
+
+
 app.use(express.json());
 
 app.get('/',(req,res)=>{
